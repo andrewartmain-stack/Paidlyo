@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { SuccessIllustration, TrialIllustration } from "@/components/illustrations";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/features/auth/actions";
+import { RedditEvent } from "@/components/tracking/site-tracking";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { billingAccess, mustSubscribe, TRIAL_DAYS, trialEligible } from "@/features/billing/access";
 import { BILLING_ERRORS } from "@/features/billing/components/billing-overview";
@@ -45,6 +46,7 @@ async function Subscribe({ searchParams }: { searchParams: SearchParams }) {
     return (
       <div role="status" className="flex flex-col items-center gap-3 text-center">
         <RefreshUntilReady />
+        <RedditEvent event="Lead" onceKey={org.id} />
         <SuccessIllustration className="h-36 w-auto" />
         <p className="text-sm">Thanks! We&apos;re confirming your trial with Stripe. This takes a few seconds.</p>
       </div>
@@ -63,6 +65,7 @@ async function Subscribe({ searchParams }: { searchParams: SearchParams }) {
   const prices = await listPlanPrices();
   return (
     <div className="flex flex-col gap-4">
+      <RedditEvent event="SignUp" onceKey={org.id} />
       <TrialIllustration className="mx-auto h-36 w-auto" />
       {error && (
         <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">

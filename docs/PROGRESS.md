@@ -258,11 +258,23 @@
   Paidlyo signup" (email, name, workspace, currency, timezone, provider) via `after()` once the
   workspace exists (email + Google signups; invited members don't trigger it). Env (server-only):
   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID; bot @paidlyobot. Waiting on: chat ID + Vercel env.
-- [ ] Stripe live mode 2026-11-28: live account (RO) has charges + payouts enabled; product
+- [x] Marketing tracking 2026-11-29: `@vercel/analytics` (approved) + `SiteTracking` in the root
+  layout (`components/tracking/site-tracking.tsx`): Vercel Web Analytics (cookieless; private pages
+  dropped, query reduced to utm_* via `analyticsUrl`), Reddit pixel only when
+  `NEXT_PUBLIC_REDDIT_PIXEL_ID` is set (PageVisit per page; SignUp on /subscribe plans, Lead on
+  checkout success, once per workspace), first-touch source cookie `paidlyo_src` (utm tags or
+  referring site; Google sign-in / Stripe returns ignored) shown as "Came from" in the Telegram
+  signup alert. Rules in `lib/tracking.ts`. Never on /app, /i, /join, /auth, /reset-password.
+  Privacy policy should list Vercel Analytics, Reddit pixel and Telegram (not done yet).
+- [x] Stripe live mode 2026-11-28: live account (RO) has charges + payouts enabled; product
   `prod_VfZqt0YSxecvdk`, prices `price_1UexrrBKmGVJ0JpITnqymXeT` ($9/mo, paidlyo_monthly) and
   `price_1UexrqBKmGVJ0JpIML8iWLTK` ($90/yr, paidlyo_yearly), webhook to paidlyo.com (6 events, since
   2026-11-23); default customer portal created 2026-11-28 (was missing). Live /subscribe showed
-  "Plans aren't available" → Vercel Production env (key / price ids) to fix. No live subscriptions yet.
+  "Plans aren't available" (Vercel had the sandbox STRIPE_SECRET_KEY: "No such price"), then the
+  webhook failed "billing read failed: Invalid API key" (wrong SUPABASE_SECRET_KEY in Production).
+  Both fixed in Vercel; first live trial synced after resending the webhook. Env values are now
+  trimmed and failures logged (prices, webhook, admin client). Open: success page stops refreshing
+  silently after 30 s (proposal: confirm via checkout session id + "still confirming" message).
 
 ## Next
 - [ ] Write content for the templates (start: top audiences, Harvest alternative + pricing)

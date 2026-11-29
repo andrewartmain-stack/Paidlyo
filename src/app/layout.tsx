@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { SiteTracking } from "@/components/tracking/site-tracking";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE } from "@/content/landing";
 import { OG_IMAGE } from "@/lib/seo";
@@ -40,6 +42,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         <Toaster />
+        {/* Reads the URL (usePathname): needs a Suspense boundary on dynamic routes. */}
+        <Suspense fallback={null}>
+          <SiteTracking />
+        </Suspense>
       </body>
     </html>
   );

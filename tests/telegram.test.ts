@@ -6,15 +6,15 @@ const { sendTelegram, signupMessage } = await import("@/lib/telegram");
 describe("signup alert message", () => {
   it("lists the lead's details", () => {
     expect(
-      signupMessage({ email: "jane@agency.com", name: "Jane Smith", workspace: "Smith Creative", currency: "USD", timezone: "Europe/London", provider: "google" }),
+      signupMessage({ email: "jane@agency.com", name: "Jane Smith", workspace: "Smith Creative", currency: "USD", timezone: "Europe/London", provider: "google", source: "reddit / paid / test1 / harvest" }),
     ).toBe(
-      "🎉 New Paidlyo signup\nEmail: jane@agency.com\nName: Jane Smith\nWorkspace: Smith Creative\nCurrency: USD · Timezone: Europe/London\nSigned up with: Google",
+      "🎉 New Paidlyo signup\nEmail: jane@agency.com\nName: Jane Smith\nWorkspace: Smith Creative\nCurrency: USD · Timezone: Europe/London\nSigned up with: Google\nCame from: reddit / paid / test1 / harvest",
     );
   });
 
-  it("leaves out missing name and provider", () => {
+  it("leaves out missing name and provider, and marks direct visits", () => {
     expect(signupMessage({ email: "a@b.co", workspace: "W", currency: "EUR", timezone: "UTC" })).toBe(
-      "🎉 New Paidlyo signup\nEmail: a@b.co\nWorkspace: W\nCurrency: EUR · Timezone: UTC",
+      "🎉 New Paidlyo signup\nEmail: a@b.co\nWorkspace: W\nCurrency: EUR · Timezone: UTC\nCame from: direct / unknown",
     );
   });
 });

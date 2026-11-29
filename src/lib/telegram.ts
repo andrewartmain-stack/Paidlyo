@@ -14,6 +14,8 @@ export type SignupAlert = {
   currency: string;
   timezone: string;
   provider?: string | null;
+  /** First-touch source: utm tags or referring site. */
+  source?: string | null;
 };
 
 const PROVIDERS: Record<string, string> = { email: "Email", google: "Google" };
@@ -28,6 +30,7 @@ export function signupMessage(alert: SignupAlert): string {
     `Workspace: ${alert.workspace}`,
     `Currency: ${alert.currency} · Timezone: ${alert.timezone}`,
     provider ? `Signed up with: ${provider}` : null,
+    `Came from: ${alert.source ?? "direct / unknown"}`,
   ]
     .filter(Boolean)
     .join("\n");

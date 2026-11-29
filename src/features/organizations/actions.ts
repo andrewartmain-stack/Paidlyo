@@ -1,12 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { sendTelegram, signupMessage } from "@/lib/telegram";
+import { cleanSource, SOURCE_COOKIE } from "@/lib/tracking";
 import { canManageOrg, findCurrentOrg, getCurrentOrg, LOGO_BUCKET } from "./queries";
 import {
   createOrganizationSchema,
@@ -17,6 +19,16 @@ import {
 
 const NOT_ALLOWED = "Only owners and admins can change organization settings.";
 const GENERIC_ERROR = "Something went wrong. Please try again.";
+
+/** The source cookie is URI-encoded by the browser tracker. */
+function decodeSource(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
+}
 
 function invalid(error: z.ZodError) {
   return fail("Please fix the highlighted fields.", z.flattenError(error).fieldErrors);
@@ -52,6 +64,7 @@ export async function createOrganization(formData: FormData): Promise<ActionResu
       currency: parsed.data.currency,
       timezone: parsed.data.timezone,
       provider: typeof user.app_metadata?.provider === "string" ? user.app_metadata.provider : null,
+      source: cleanSource(decodeSource((await cookies()).get(SOURCE_COOKIE)?.value)),
     });
     after(() => sendTelegram(message));
   }
