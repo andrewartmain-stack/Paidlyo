@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/marketing/json-ld";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { RedditPixel } from "@/components/tracking/reddit-pixel";
 import { organizationJsonLd, websiteJsonLd } from "@/content/structured-data";
 
 /*
@@ -15,6 +16,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
     <div className="flex min-h-svh flex-col bg-background">
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
+      <RedditPixel />
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />

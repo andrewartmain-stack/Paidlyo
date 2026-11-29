@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { analyticsUrl, isPrivatePath, landingSource, recordsSource, SOURCE_COOKIE, SOURCE_MAX_AGE } from "@/lib/tracking";
 
@@ -34,9 +33,9 @@ function rememberSource() {
 }
 
 /**
- * Site-wide tracking: Vercel Web Analytics (cookieless), the Reddit pixel (only when
- * NEXT_PUBLIC_REDDIT_PIXEL_ID is set) and the first-touch source cookie. Private pages
- * (app, invoice links, invites, auth links) are skipped.
+ * Site-wide tracking: Vercel Web Analytics (cookieless), Reddit PageVisit on client-side page
+ * changes (the base code is in the HTML of public layouts: RedditPixel) and the first-touch
+ * source cookie. Private pages (app, invoice links, invites, auth links) are skipped.
  */
 export function SiteTracking() {
   const pathname = usePathname();
@@ -46,7 +45,7 @@ export function SiteTracking() {
     if (recordsSource(pathname)) rememberSource();
   }, [pathname]);
 
-  // The base code sends the first PageVisit; later client-side navigations are sent here.
+  // The base code in the HTML sends the first PageVisit; later client-side navigations are sent here.
   const firstPage = useRef(true);
   useEffect(() => {
     if (firstPage.current) {
@@ -59,11 +58,6 @@ export function SiteTracking() {
   return (
     <>
       <Analytics beforeSend={beforeSend} />
-      {REDDIT_PIXEL_ID && tracked && (
-        <Script id="reddit-pixel" strategy="afterInteractive">
-          {`!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id="+${JSON.stringify(encodeURIComponent(REDDIT_PIXEL_ID))},t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init',${JSON.stringify(REDDIT_PIXEL_ID)});rdt('track','PageVisit');`}
-        </Script>
-      )}
     </>
   );
 }

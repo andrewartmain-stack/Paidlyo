@@ -261,7 +261,9 @@
 - [x] Marketing tracking 2026-11-29: `@vercel/analytics` (approved) + `SiteTracking` in the root
   layout (`components/tracking/site-tracking.tsx`): Vercel Web Analytics (cookieless; private pages
   dropped, query reduced to utm_* via `analyticsUrl`), Reddit pixel only when
-  `NEXT_PUBLIC_REDDIT_PIXEL_ID` is set (PageVisit per page; SignUp on /subscribe plans, Lead on
+  `NEXT_PUBLIC_REDDIT_PIXEL_ID` is set (base code in the HTML of the marketing, onboarding and
+  subscribe layouts via `RedditPixel`, since Reddit's checker reported a base pixel error when it
+  was injected by JS; pixel a2_k2wombjf6tjz) (PageVisit per page; SignUp on /subscribe plans, Lead on
   checkout success, once per workspace), first-touch source cookie `paidlyo_src` (utm tags or
   referring site; Google sign-in / Stripe returns ignored) shown as "Came from" in the Telegram
   signup alert. Rules in `lib/tracking.ts`. Never on /app, /i, /join, /auth, /reset-password.
