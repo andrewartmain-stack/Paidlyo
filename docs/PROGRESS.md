@@ -263,11 +263,16 @@
   dropped, query reduced to utm_* via `analyticsUrl`), Reddit pixel only when
   `NEXT_PUBLIC_REDDIT_PIXEL_ID` is set (base code in the HTML of the marketing, onboarding and
   subscribe layouts via `RedditPixel`, since Reddit's checker reported a base pixel error when it
-  was injected by JS; pixel a2_k2wombjf6tjz) (PageVisit per page; SignUp on /subscribe plans, Lead on
+  was injected by JS; pixel a2_k3p996gzm6nf since 2026-11-29, replacing a2_k2wombjf6tjz) (PageVisit per page; SignUp on /subscribe plans, Lead on
   checkout success, once per workspace), first-touch source cookie `paidlyo_src` (utm tags or
   referring site; Google sign-in / Stripe returns ignored) shown as "Came from" in the Telegram
   signup alert. Rules in `lib/tracking.ts`. Never on /app, /i, /join, /auth, /reset-password.
   Privacy policy should list Vercel Analytics, Reddit pixel and Telegram (not done yet).
+- [x] Ad landing page 2026-12-19: `/switch-from-harvest` (`src/app/(ads)/`, own layout without the
+  site menu; copy in `src/content/switch-ad.ts`; noindex, not in the sitemap; Reddit pixel + source
+  cookie work). Why: first Reddit test (28 Nov – 19 Dec, $66.23, 99 clicks, 0 signups) sent people to
+  the homepage, mostly iPhones, about one page each. Next test: desktop only, ~$35, this page.
+  Known gap: `Lead` can be missed when the Stripe webhook lands before /subscribe?checkout=success.
 - [x] Stripe live mode 2026-11-28: live account (RO) has charges + payouts enabled; product
   `prod_VfZqt0YSxecvdk`, prices `price_1UexrrBKmGVJ0JpITnqymXeT` ($9/mo, paidlyo_monthly) and
   `price_1UexrqBKmGVJ0JpIML8iWLTK` ($90/yr, paidlyo_yearly), webhook to paidlyo.com (6 events, since
