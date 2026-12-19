@@ -19,4 +19,8 @@ describe("ad landing page", () => {
     expect(answers).toContain("Harvest invoices don't move");
     expect(answers).toContain("under the name of the person who runs the import");
   });
+
+  it("never promises refunds, which the Terms don't offer", () => {
+    expect(JSON.stringify([SWITCH_AD, SWITCH_AD_FAQ])).not.toMatch(/money.?back|refund/i);
+  });
 });

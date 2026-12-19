@@ -270,7 +270,9 @@
   Privacy policy should list Vercel Analytics, Reddit pixel and Telegram (not done yet).
 - [x] Ad landing page 2026-12-19: `/switch-from-harvest` (`src/app/(ads)/`, own layout without the
   site menu; copy in `src/content/switch-ad.ts`; noindex, not in the sitemap; Reddit pixel + source
-  cookie work). Why: first Reddit test (28 Nov – 19 Dec, $66.23, 99 clicks, 0 signups) sent people to
+  cookie work). Sections in `components/marketing/switch-ad-sections.tsx`: hero + demo video, import
+  steps, benefits with screenshots, price + $0 trial promise (no money-back: Terms don't refund), FAQ,
+  final form; every CTA goes to /signup. Why: first Reddit test (28 Nov – 19 Dec, $66.23, 99 clicks, 0 signups) sent people to
   the homepage, mostly iPhones, about one page each. Next test: desktop only, ~$35, this page.
   Known gap: `Lead` can be missed when the Stripe webhook lands before /subscribe?checkout=success.
 - [x] Stripe live mode 2026-11-28: live account (RO) has charges + payouts enabled; product
